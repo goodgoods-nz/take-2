@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductCard from '../../components/commerce/ProductCard.astro';
+import { shopifyFetch, GET_COLLECTION } from '../../lib/shopify';
+
+const { handle } = Astro.params;
+let collection = null;
+try {
+  const data = await shopifyFetch(GET_COLLECTION, { handle });
+  collection = data.collection;
+} catch (err) {
+  console.warn('[collection] Shopify not reachable', err);
+}
+---
+<BaseLayout title={collection ? collection.title : handle}>
+  <section class="gg-container coll">
+    <header class="coll__head">
+      <p class="eyebrow">Collection</p>
+      <h1>{collection ? collection.title : handle}</h1>
+      {collection && collection.description && <p class="coll__desc">{collection.description}</p>}
+    </header>
+    {collection && collection.products && collection.products.nodes.length ? (
+      <div class="coll__grid">
+        {collection.products.nodes.map((p) => (
+          <ProductCard
+            handle={p.handle}
+            title={p.title}
+            vendor={p.vendor}
+            image={p.featuredImage ?? { url: '/brand/placeholder.svg' }}
+            price={p.priceRange.minVariantPrice.amount}
+            availableForSale={p.availableForSale}
+          />
+        ))}
+      </div>
+    ) : (
+      <div class="coll__empty">
+        <p>Products will appear here once Shopify is connected.</p>
+      </div>
+    )}
+  </section>
+</BaseLayout>
+<style>
+  .coll { padding:var(--gg-space-5) 0; }
+  .coll__head { margin-bottom:var(--gg-space-4); }
+  .eyebrow { font-family:var(--gg-font-mono); font-size:var(--gg-size-xs); text-transform:uppercase; letter-spacing:.2em; color:var(--gg-slate); }
+  .coll__desc { max-width:65ch; color:var(--gg-slate); }
+  .coll__grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:var(--gg-space-3); }
+  .coll__empty { padding:var(--gg-space-5); background:var(--gg-paper); border:var(--gg-border); border-radius:var(--gg-radius-md); text-align:center; color:var(--gg-slate); }
+</style>

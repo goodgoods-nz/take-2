@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const categories = [
+  { title: 'Airtight Wraps', handle: 'airtight-wraps' },
+  { title: 'Tapes', handle: 'tapes' },
+  { title: 'Rainscreens', handle: 'rainscreens' },
+  { title: 'Vapour Control', handle: 'vapour-control' },
+  { title: 'Wool Insulation', handle: 'wool-insulation' },
+];
+---
+<BaseLayout title="All Products">
+  <section class="gg-container" style="padding:3rem 0;">
+    <p class="eyebrow" style="font-family:var(--gg-font-mono); font-size:var(--gg-size-xs); text-transform:uppercase; letter-spacing:.2em; color:var(--gg-slate);">Shop</p>
+    <h1>All products</h1>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1.5rem; margin-top:2rem;">
+      {categories.map((c) => (
+        <a href={`/collections/${c.handle}`} style="display:block; background:var(--gg-paper); border:var(--gg-border); border-radius:var(--gg-radius-md); padding:1.5rem; text-decoration:none; color:inherit;">
+          <h3>{c.title}</h3>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

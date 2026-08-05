@@ -1,0 +1,32 @@
+:root {
+  --gg-green:#203A1F; --gg-yellow:#E8E54E; --gg-blue:#95B5C0;
+  --gg-sand:#D9CDBF; --gg-ink:#0E1F17; --gg-paper:#FFFFFF;
+  --gg-slate:#4A5348; --gg-stone:#C9C1B0;
+  --gg-font-display:'Inter Tight',system-ui,sans-serif;
+  --gg-font-body:'Inter',system-ui,sans-serif;
+  --gg-font-mono:'JetBrains Mono',ui-monospace,monospace;
+  --gg-size-xs:.75rem; --gg-size-sm:.875rem; --gg-size-base:1rem;
+  --gg-size-md:1.125rem; --gg-size-lg:1.5rem; --gg-size-xl:2rem;
+  --gg-size-2xl:3rem; --gg-size-3xl:4.5rem;
+  --gg-space-1:.5rem; --gg-space-2:1rem; --gg-space-3:1.5rem;
+  --gg-space-4:2rem; --gg-space-5:3rem; --gg-space-6:4rem;
+  --gg-space-7:6rem; --gg-space-8:8rem;
+  --gg-max-width:1400px; --gg-gutter:max(1rem,4vw);
+  --gg-radius-sm:4px; --gg-radius-md:8px; --gg-radius-lg:16px;
+  --gg-border:1px solid var(--gg-stone);
+  --gg-ease:cubic-bezier(0.2,0.8,0.2,1); --gg-duration:200ms;
+}
+html { background:var(--gg-sand); color:var(--gg-ink); font-family:var(--gg-font-body); font-size:var(--gg-size-base); line-height:1.55; -webkit-font-smoothing:antialiased; }
+body { margin:0; min-height:100vh; }
+h1,h2,h3,h4,h5 { font-family:var(--gg-font-display); font-weight:600; line-height:1.15; letter-spacing:-0.01em; color:var(--gg-green); margin:0 0 var(--gg-space-2); }
+h1 { font-size:var(--gg-size-3xl); letter-spacing:-0.03em; }
+h2 { font-size:var(--gg-size-2xl); letter-spacing:-0.02em; }
+h3 { font-size:var(--gg-size-xl); }
+a { color:var(--gg-green); text-decoration:none; }
+.gg-container { max-width:var(--gg-max-width); margin-inline:auto; padding-inline:var(--gg-gutter); }
+.gg-btn { display:inline-flex; align-items:center; gap:.5rem; padding:.875rem 1.5rem; background:var(--gg-green); color:var(--gg-sand); font-family:var(--gg-font-display); font-weight:500; font-size:var(--gg-size-base); border:none; border-radius:var(--gg-radius-sm); cursor:pointer; transition:background var(--gg-duration) var(--gg-ease); text-decoration:none; }
+.gg-btn:hover { background:var(--gg-ink); color:var(--gg-yellow); }
+.gg-btn--accent { background:var(--gg-yellow); color:var(--gg-green); }
+.gg-btn--accent:hover { background:var(--gg-green); color:var(--gg-yellow); }
+.gg-btn--ghost { background:transparent; color:var(--gg-green); border:1px solid var(--gg-green); }
+.gg-btn--ghost:hover { background:var(--gg-green); color:var(--gg-sand); }

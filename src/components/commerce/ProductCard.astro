@@ -1,0 +1,36 @@
+---
+import PriceBlock from './PriceBlock.astro';
+const { handle, title, vendor, image, price, availableForSale, keySpec, sku } = Astro.props;
+---
+<a class="pcard" href={`/products/${handle}`}>
+  <div class="pcard__media">
+    <img src={image.url} alt={image.altText ?? title} loading="lazy" />
+  </div>
+  <div class="pcard__body">
+    {sku && <div class="pcard__sku">{sku}</div>}
+    {vendor && <div class="pcard__vendor">{vendor}</div>}
+    <div class="pcard__title">{title}</div>
+    {keySpec && <div class="pcard__spec">{keySpec}</div>}
+    <div class="pcard__foot">
+      <PriceBlock amount={price} size="sm" />
+      <span class:list={["pcard__stock", availableForSale ? "in" : "out"]}>
+        {availableForSale ? "In stock" : "Backorder"}
+      </span>
+    </div>
+  </div>
+</a>
+<style>
+  .pcard { display:flex; flex-direction:column; background:var(--gg-paper); border-radius:var(--gg-radius-md); overflow:hidden; border:var(--gg-border); text-decoration:none; color:inherit; transition:transform var(--gg-duration) var(--gg-ease), box-shadow var(--gg-duration) var(--gg-ease); }
+  .pcard:hover { transform:translateY(-2px); box-shadow:0 12px 24px -12px rgba(14,31,23,.25); }
+  .pcard__media { aspect-ratio:4/3; background:var(--gg-sand); overflow:hidden; }
+  .pcard__media img { width:100%; height:100%; object-fit:cover; display:block; }
+  .pcard__body { padding:var(--gg-space-2) var(--gg-space-2) var(--gg-space-3); display:flex; flex-direction:column; gap:.35rem; }
+  .pcard__sku { font-family:var(--gg-font-mono); font-size:var(--gg-size-xs); color:var(--gg-slate); letter-spacing:.05em; }
+  .pcard__vendor { font-size:var(--gg-size-xs); color:var(--gg-slate); text-transform:uppercase; letter-spacing:.1em; }
+  .pcard__title { font-family:var(--gg-font-display); font-weight:600; font-size:var(--gg-size-md); color:var(--gg-green); line-height:1.25; }
+  .pcard__spec { font-size:var(--gg-size-sm); color:var(--gg-slate); }
+  .pcard__foot { margin-top:var(--gg-space-2); display:flex; align-items:flex-end; justify-content:space-between; gap:var(--gg-space-2); }
+  .pcard__stock { font-size:var(--gg-size-xs); padding:.25rem .5rem; border-radius:999px; }
+  .pcard__stock.in { background:var(--gg-yellow); color:var(--gg-green); }
+  .pcard__stock.out { background:var(--gg-stone); color:var(--gg-slate); }
+</style>

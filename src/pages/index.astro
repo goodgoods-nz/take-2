@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const categories = [
+  { title: 'Airtight Wraps', handle: 'airtight-wraps', copy: 'ProctorPassive Wraptite SA & UV-SA. External self-adhered airtightness.' },
+  { title: 'Tapes', handle: 'tapes', copy: 'Connection, corner, sill and multi-purpose sealing tapes.' },
+  { title: 'Rainscreens', handle: 'rainscreens', copy: 'ProctorPassive Rainscreen RS-IT for open-jointed facades.' },
+  { title: 'Vapour Control', handle: 'vapour-control', copy: 'ProctorGeo Vap 120 and internal vapour barriers.' },
+  { title: 'Wool Insulation', handle: 'wool-insulation', copy: 'Good Goods Insulation - NZ-made wool for wall, ceiling and floor.' },
+];
+---
+<BaseLayout title="High-performance building envelope, made simple">
+  <section class="hero">
+    <div class="gg-container">
+      <p class="hero__eyebrow">Good Goods NZ</p>
+      <h1>Everything you need to build tight.<br/><span class="hero__accent">Nothing you don't.</span></h1>
+      <p class="hero__lede">Airtight wraps, tapes, rainscreens, vapour control and wool insulation - the specialist envelope range for high-performance homes in Aotearoa.</p>
+      <div class="hero__ctas">
+        <a class="gg-btn gg-btn--accent" href="/products">Shop the range</a>
+        <a class="gg-btn gg-btn--ghost" href="/calculator">Open the calculator</a>
+      </div>
+    </div>
+  </section>
+  <section class="gg-container categories">
+    <h2>Browse by category</h2>
+    <div class="categories__grid">
+      {categories.map((c) => (
+        <a class="cat" href={`/collections/${c.handle}`}>
+          <h3>{c.title}</h3>
+          <p>{c.copy}</p>
+          <span class="cat__cta">Shop {c.title.toLowerCase()} &rarr;</span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <section class="calc-promo">
+    <div class="gg-container calc-promo__inner">
+      <div>
+        <p class="hero__eyebrow">Free tool</p>
+        <h2>Model your envelope in 5 minutes.</h2>
+        <p>Compare NZBC H1 minimums against a passive-house-grade build for your project. No sign-up, exports to PDF.</p>
+        <a class="gg-btn gg-btn--accent" href="/calculator">Open calculator</a>
+      </div>
+      <div class="calc-promo__mock"></div>
+    </div>
+  </section>
+  <section class="gg-container credibility">
+    <ul>
+      <li><strong>CodeMark</strong> certified components</li>
+      <li><strong>PHI</strong> Passive House Institute listed</li>
+      <li><strong>BRANZ</strong> appraised systems</li>
+      <li><strong>NZ-based</strong> technical support</li>
+    </ul>
+  </section>
+</BaseLayout>
+<style>
+  .hero { background:var(--gg-green); color:var(--gg-sand); padding:var(--gg-space-7) 0 var(--gg-space-8); }
+  .hero__eyebrow { font-family:var(--gg-font-mono); font-size:var(--gg-size-xs); text-transform:uppercase; letter-spacing:.2em; color:var(--gg-yellow); margin:0 0 var(--gg-space-2); }
+  .hero h1 { color:var(--gg-sand); max-width:20ch; }
+  .hero__accent { color:var(--gg-yellow); }
+  .hero__lede { max-width:55ch; font-size:var(--gg-size-md); opacity:.9; }
+  .hero__ctas { margin-top:var(--gg-space-3); display:flex; gap:var(--gg-space-2); flex-wrap:wrap; }
+  .hero__ctas .gg-btn--ghost { color:var(--gg-sand); border-color:var(--gg-sand); }
+  .hero__ctas .gg-btn--ghost:hover { background:var(--gg-sand); color:var(--gg-green); }
+  .categories { padding:var(--gg-space-7) 0; }
+  .categories__grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:var(--gg-space-3); margin-top:var(--gg-space-4); }
+  .cat { display:block; background:var(--gg-paper); border:var(--gg-border); border-radius:var(--gg-radius-md); padding:var(--gg-space-3); text-decoration:none; color:inherit; transition:transform var(--gg-duration) var(--gg-ease); }
+  .cat:hover { transform:translateY(-3px); border-color:var(--gg-green); }
+  .cat h3 { margin-bottom:var(--gg-space-1); }
+  .cat p { color:var(--gg-slate); font-size:var(--gg-size-sm); }
+  .cat__cta { display:inline-block; margin-top:var(--gg-space-2); color:var(--gg-green); font-weight:500; font-family:var(--gg-font-display); }
+  .calc-promo { background:var(--gg-blue); padding:var(--gg-space-7) 0; }
+  .calc-promo__inner { display:grid; grid-template-columns:1fr 1fr; gap:var(--gg-space-5); align-items:center; }
+  .calc-promo__mock { aspect-ratio:4/3; background:var(--gg-paper); border-radius:var(--gg-radius-md); border:var(--gg-border); }
+  @media (max-width:800px) { .calc-promo__inner { grid-template-columns:1fr; } }
+  .credibility { padding:var(--gg-space-5) 0; text-align:center; }
+  .credibility ul { list-style:none; padding:0; margin:0; display:flex; flex-wrap:wrap; justify-content:center; gap:var(--gg-space-4); color:var(--gg-slate); font-size:var(--gg-size-sm); }
+  .credibility strong { color:var(--gg-green); font-family:var(--gg-font-display); }
+</style>

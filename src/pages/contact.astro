@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Contact & Technical Support">
+  <section class="gg-container contact">
+    <p class="eyebrow">Technical support</p>
+    <h1>Talk to a specialist.</h1>
+    <p class="lede">Building-envelope questions, spec checks, or bulk enquiries - reach the Good Goods team directly.</p>
+    <div class="contact__grid">
+      <div><h4>Email</h4><p><a href="mailto:hello@goodgoods.co.nz">hello@goodgoods.co.nz</a></p></div>
+      <div><h4>Delivery</h4><p>Nationwide NZ delivery. Free over $500. Ships from Auckland.</p></div>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .contact { padding:var(--gg-space-6) 0; }
+  .eyebrow { font-family:var(--gg-font-mono); font-size:var(--gg-size-xs); text-transform:uppercase; letter-spacing:.2em; color:var(--gg-slate); }
+  .lede { max-width:55ch; color:var(--gg-slate); }
+  .contact__grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:var(--gg-space-4); margin-top:var(--gg-space-4); }
+  .contact__grid h4 { color:var(--gg-slate); font-size:var(--gg-size-sm); text-transform:uppercase; letter-spacing:.15em; }
+</style>

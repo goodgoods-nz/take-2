@@ -1,0 +1,39 @@
+---
+const year = new Date().getFullYear();
+---
+<footer class="gg-footer">
+  <div class="gg-container gg-footer__grid">
+    <div><h4>Good Goods</h4><p>Everything you need to build tight.<br/>Nothing you don't.</p></div>
+    <div>
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="/collections/airtight-wraps">Airtight Wraps</a></li>
+        <li><a href="/collections/tapes">Tapes</a></li>
+        <li><a href="/collections/rainscreens">Rainscreens</a></li>
+        <li><a href="/collections/vapour-control">Vapour Control</a></li>
+        <li><a href="/collections/wool-insulation">Wool Insulation</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="/calculator">H1 Calculator</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </div>
+    <div><h4>Technical Support</h4><p><a href="mailto:hello@goodgoods.co.nz">hello@goodgoods.co.nz</a></p><p class="gg-footer__meta">Free NZ delivery over $500. Prices incl. GST.</p></div>
+  </div>
+  <div class="gg-container gg-footer__base"><span>© {year} Good Goods NZ Ltd.</span></div>
+</footer>
+<style>
+  .gg-footer { background:var(--gg-green); color:var(--gg-sand); padding:var(--gg-space-6) 0 var(--gg-space-3); margin-top:var(--gg-space-8); }
+  .gg-footer__grid { display:grid; grid-template-columns:repeat(4,1fr); gap:var(--gg-space-4); }
+  .gg-footer h4 { color:var(--gg-yellow); font-size:var(--gg-size-sm); text-transform:uppercase; letter-spacing:.15em; margin-bottom:var(--gg-space-2); }
+  .gg-footer ul { list-style:none; padding:0; margin:0; }
+  .gg-footer li { margin-bottom:.5rem; }
+  .gg-footer a { color:var(--gg-sand); text-decoration:none; }
+  .gg-footer a:hover { color:var(--gg-yellow); }
+  .gg-footer__meta { font-size:var(--gg-size-xs); opacity:.7; }
+  .gg-footer__base { padding-top:var(--gg-space-3); margin-top:var(--gg-space-4); border-top:1px solid rgba(217,205,191,.15); font-size:var(--gg-size-xs); opacity:.7; }
+  @media (max-width:700px) { .gg-footer__grid { grid-template-columns:1fr 1fr; } }
+</style>

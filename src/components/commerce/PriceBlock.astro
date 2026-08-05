@@ -1,0 +1,22 @@
+---
+import { formatPricePair } from '../../lib/format';
+const { amount, size = 'md' } = Astro.props;
+const { incl, excl } = formatPricePair(amount);
+---
+<div class:list={["price-block", `price-block--${size}`]}>
+  <div class="price-block__incl">
+    <span class="price-block__amount">{incl}</span>
+    <span class="price-block__label">incl. GST</span>
+  </div>
+  <div class="price-block__excl">{excl} excl. GST</div>
+</div>
+<style>
+  .price-block { display:flex; flex-direction:column; gap:.15rem; }
+  .price-block__incl { display:flex; align-items:baseline; gap:.4rem; }
+  .price-block__amount { font-family:var(--gg-font-display); font-weight:600; color:var(--gg-green); letter-spacing:-.01em; }
+  .price-block__label { font-size:var(--gg-size-xs); color:var(--gg-slate); }
+  .price-block__excl { font-size:var(--gg-size-xs); color:var(--gg-slate); font-variant-numeric:tabular-nums; }
+  .price-block--sm .price-block__amount { font-size:var(--gg-size-md); }
+  .price-block--md .price-block__amount { font-size:var(--gg-size-lg); }
+  .price-block--lg .price-block__amount { font-size:var(--gg-size-xl); }
+</style>

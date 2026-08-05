@@ -1,0 +1,24 @@
+---
+---
+<header class="gg-header">
+  <div class="gg-container gg-header__inner">
+    <a href="/" class="gg-header__logo"><span class="gg-header__wordmark">GOOD&nbsp;GOODS</span></a>
+    <nav class="gg-header__nav">
+      <a href="/products">Products</a>
+      <a href="/calculator">Calculator</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <div class="gg-header__util"><a href="/cart">Cart</a></div>
+  </div>
+</header>
+<style>
+  .gg-header { background:var(--gg-green); color:var(--gg-sand); padding:var(--gg-space-2) 0; position:sticky; top:0; z-index:50; }
+  .gg-header__inner { display:flex; align-items:center; justify-content:space-between; gap:var(--gg-space-4); }
+  .gg-header__logo { color:var(--gg-yellow); text-decoration:none; font-family:var(--gg-font-display); font-weight:700; letter-spacing:.02em; }
+  .gg-header__wordmark { font-size:var(--gg-size-md); }
+  .gg-header__nav { display:flex; gap:var(--gg-space-3); flex:1; justify-content:center; }
+  .gg-header__nav a { color:var(--gg-sand); text-decoration:none; font-size:var(--gg-size-sm); font-weight:500; }
+  .gg-header__nav a:hover { color:var(--gg-yellow); }
+  .gg-header__util a { color:var(--gg-sand); text-decoration:none; }
+  @media (max-width:900px) { .gg-header__nav { display:none; } }
+</style>
